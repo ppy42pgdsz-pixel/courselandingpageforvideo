@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Global Lithium Market | Investment Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --light-blue: #3b82f6;
+            --soft-blue: #60a5fa;
+            --pale-blue: #dbeafe;
+            --lightest-blue: #eff6ff;
+            --dark-gray: #1f2937;
+            --medium-gray: #4b5563;
+            --light-gray: #9ca3af;
+            --lighter-gray: #e5e7eb;
+            --lightest-gray: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--lighter-gray);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--medium-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--lightest-blue) 0%, var(--white) 50%, var(--lightest-gray) 100%);
+            padding: 8rem 2rem 4rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--primary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--medium-gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--lighter-gray);
+        }
+
+        .hero-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .hero-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-card li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--lighter-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-card li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--pale-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--lightest-blue);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--medium-gray);
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--pale-blue);
+            color: var(--primary-blue);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Course Content Section */
+        .course-content {
+            background: var(--lightest-gray);
+        }
+
+        .content-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .content-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--lighter-gray);
+            transition: all 0.3s;
+        }
+
+        .content-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .content-card.beginner {
+            border-top: 4px solid var(--soft-blue);
+        }
+
+        .content-card.advanced {
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--pale-blue);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .content-card p {
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--lighter-gray);
+            color: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .module-list li:last-child {
+            border-bottom: none;
+        }
+
+        .module-list li::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: var(--light-blue);
+            border-radius: 50%;
+        }
+
+        /* Markets Section */
+        .markets {
+            background: var(--white);
+        }
+
+        .markets-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .market-card {
+            background: linear-gradient(135deg, var(--lightest-blue) 0%, var(--white) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--lighter-gray);
+            transition: all 0.3s;
+        }
+
+        .market-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .market-flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .market-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .market-card p {
+            font-size: 0.875rem;
+            color: var(--light-gray);
+        }
+
+        /* Investment Tiers */
+        .tiers {
+            background: var(--lightest-gray);
+        }
+
+        .tiers-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .tier-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid var(--lighter-gray);
+            transition: all 0.3s;
+        }
+
+        .tier-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .tier-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--pale-blue) 0%, var(--lightest-blue) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .tier-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .tier-card p {
+            color: var(--medium-gray);
+            font-size: 0.9375rem;
+        }
+
+        /* Lithium Africa Section */
+        .lithium-africa {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, #374151 100%);
+            color: var(--white);
+        }
+
+        .la-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .la-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .la-content p {
+            font-size: 1.125rem;
+            color: var(--light-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .la-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .la-feature {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .la-feature h4 {
+            color: var(--soft-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .la-feature p {
+            font-size: 0.875rem;
+            color: var(--light-gray);
+            margin-bottom: 0;
+        }
+
+        .la-visual {
+            text-align: center;
+        }
+
+        .la-logo {
+            max-width: 300px;
+            margin-bottom: 2rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .la-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .la-stat {
+            text-align: center;
+        }
+
+        .la-stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--soft-blue);
+        }
+
+        .la-stat-label {
+            font-size: 0.75rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Waitlist Section */
+        .waitlist {
+            background: linear-gradient(135deg, var(--lightest-blue) 0%, var(--white) 100%);
+        }
+
+        .waitlist-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .waitlist-form {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--lighter-gray);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--lighter-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px var(--pale-blue);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .waitlist-form .btn {
+            width: 100%;
+            padding: 1.25rem;
+            font-size: 1.125rem;
+        }
+
+        .form-note {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--light-gray);
+        }
+
+        .success-message {
+            display: none;
+            background: var(--pale-blue);
+            color: var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--light-gray);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .la-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .markets-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .la-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .markets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .la-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Global Lithium</div>
+            <ul class="nav-links">
+                <li><a href="#course">Course</a></li>
+                <li><a href="#markets">Markets</a></li>
+                <li><a href="#tiers">Investment Tiers</a></li>
+                <li><a href="#lithium-africa">Lithium Africa</a></li>
+                <li><a href="#waitlist">Join Waitlist</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="section-tag">Now Enrolling</span>
+                <h1>Master the Global Lithium Investment Landscape</h1>
+                <p>From beginner fundamentals to advanced strategies, learn how to identify opportunities across Australia, Canada, and emerging markets. Navigate juniors, mid-stream players, and industry giants with confidence.</p>
+                <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">$87B</div>
+                        <div class="stat-label">Market by 2030</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25%</div>
+                        <div class="stat-label">Annual Growth</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4+</div>
+                        <div class="stat-label">Global Markets</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h3>What You'll Learn</h3>
+                    <ul>
+                        <li><span class="check-icon">&#10003;</span> Lithium market fundamentals & supply chains</li>
+                        <li><span class="check-icon">&#10003;</span> Technical analysis for mining stocks</li>
+                        <li><span class="check-icon">&#10003;</span> Due diligence frameworks</li>
+                        <li><span class="check-icon">&#10003;</span> Risk management strategies</li>
+                        <li><span class="check-icon">&#10003;</span> Portfolio construction techniques</li>
+                    </ul>
+                    <a href="#waitlist" class="btn btn-secondary">Get Early Access</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content Section -->
+    <section id="course" class="course-content">
+        <div class="section-header">
+            <span class="section-tag">Course Curriculum</span>
+            <h2>Two Tracks. One Complete Education.</h2>
+            <p>Whether you're just starting out or ready to refine your strategy, our curriculum meets you where you are.</p>
+        </div>
+        <div class="content-grid">
+            <div class="content-card beginner">
+                <div class="card-icon">&#128218;</div>
+                <h3>Beginner Track</h3>
+                <p>Build a solid foundation in lithium investing. Understand the market dynamics, key players, and fundamental analysis techniques.</p>
+                <ul class="module-list">
+                    <li>Introduction to lithium and the EV revolution</li>
+                    <li>Understanding the lithium supply chain</li>
+                    <li>Types of lithium deposits: brine vs. hard rock</li>
+                    <li>Reading mining company financial statements</li>
+                    <li>Basic valuation metrics for miners</li>
+                    <li>Introduction to jurisdictional risk</li>
+                    <li>Building your first lithium watchlist</li>
+                    <li>Entry and exit strategies for beginners</li>
+                </ul>
+            </div>
+            <div class="content-card advanced">
+                <div class="card-icon">&#128200;</div>
+                <h3>Advanced Track</h3>
+                <p>Deep-dive into sophisticated analysis, multi-market strategies, and institutional-grade investment frameworks.</p>
+                <ul class="module-list">
+                    <li>Advanced technical analysis for cyclical commodities</li>
+                    <li>Comparative analysis: Australia vs. Canada vs. Africa</li>
+                    <li>Junior miner evaluation: finding the next 10-bagger</li>
+                    <li>Mid-stream opportunity identification</li>
+                    <li>Major producer portfolio positioning</li>
+                    <li>Hedging strategies and derivatives</li>
+                    <li>Institutional due diligence processes</li>
+                    <li>Building a balanced lithium portfolio</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Markets Section -->
+    <section id="markets" class="markets">
+        <div class="section-header">
+            <span class="section-tag">Global Coverage</span>
+            <h2>Key Lithium Markets</h2>
+            <p>Comprehensive analysis across the world's most important lithium jurisdictions.</p>
+        </div>
+        <div class="markets-grid">
+            <div class="market-card">
+                <div class="market-flag">&#127462;&#127482;</div>
+                <h4>Australia</h4>
+                <p>World's largest hard rock producer. Home to Pilbara giants and emerging players.</p>
+            </div>
+            <div class="market-card">
+                <div class="market-flag">&#127464;&#127462;</div>
+                <h4>Canada</h4>
+                <p>Emerging powerhouse with favorable regulations and infrastructure.</p>
+            </div>
+            <div class="market-card">
+                <div class="market-flag">&#127464;&#127473;</div>
+                <h4>Chile</h4>
+                <p>Brine-rich Atacama Desert. Established majors and evolving policy.</p>
+            </div>
+            <div class="market-card">
+                <div class="market-flag">&#127462;&#127479;</div>
+                <h4>Argentina</h4>
+                <p>Lithium Triangle opportunity. Growing junior exploration activity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Tiers Section -->
+    <section id="tiers" class="tiers">
+        <div class="section-header">
+            <span class="section-tag">Investment Spectrum</span>
+            <h2>Understand Every Market Tier</h2>
+            <p>Learn to evaluate companies at every stage of the mining lifecycle.</p>
+        </div>
+        <div class="tiers-grid">
+            <div class="tier-card">
+                <div class="tier-icon">&#128142;</div>
+                <h4>Junior Explorers</h4>
+                <p>High-risk, high-reward opportunities. Learn to identify promising early-stage projects before they hit mainstream radar.</p>
+            </div>
+            <div class="tier-card">
+                <div class="tier-icon">&#9881;</div>
+                <h4>Mid-Stream Players</h4>
+                <p>Developers and near-producers. Understand the de-risking process and optimal entry points for emerging producers.</p>
+            </div>
+            <div class="tier-card">
+                <div class="tier-icon">&#127970;</div>
+                <h4>Major Producers</h4>
+                <p>Industry giants and established players. Portfolio anchors with dividend potential and lower volatility profiles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lithium Africa Section -->
+    <section id="lithium-africa" class="lithium-africa">
+        <div class="la-container">
+            <div class="la-content">
+                <span class="section-tag" style="background: rgba(96, 165, 250, 0.2); color: var(--soft-blue);">Course Partner</span>
+                <h2>Presented by Lithium Africa</h2>
+                <p>Lithium Africa (LAR) is a leading exploration-focused company discovering and developing hardrock lithium resources across the African continent. With strategic partnerships including Ganfeng Lithium, we bring real-world industry expertise to your education.</p>
+                <p>Our team of experienced geologists and investment professionals have assembled this course to share institutional-grade knowledge with individual investors.</p>
+                <div class="la-features">
+                    <div class="la-feature">
+                        <h4>Ganfeng Partnership</h4>
+                        <p>Strategic alliance with one of the world's leading lithium producers.</p>
+                    </div>
+                    <div class="la-feature">
+                        <h4>2,500+ km&sup2;</h4>
+                        <p>Exploration assets across Ivory Coast, Guinea, Mali, and Zimbabwe.</p>
+                    </div>
+                    <div class="la-feature">
+                        <h4>Expert Team</h4>
+                        <p>Field and academic geologists with cutting-edge technology.</p>
+                    </div>
+                    <div class="la-feature">
+                        <h4>First Mover</h4>
+                        <p>Early positioning in underexplored African lithium regions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="la-visual">
+                <img src="https://li-africa.com/wp-content/uploads/2023/03/site-logo.png" alt="Lithium Africa Logo" class="la-logo">
+                <div class="la-stats">
+                    <div class="la-stat">
+                        <div class="la-stat-number">6</div>
+                        <div class="la-stat-label">African Countries</div>
+                    </div>
+                    <div class="la-stat">
+                        <div class="la-stat-number">15+</div>
+                        <div class="la-stat-label">Active Licenses</div>
+                    </div>
+                    <div class="la-stat">
+                        <div class="la-stat-number">2020</div>
+                        <div class="la-stat-label">Founded</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waitlist Section -->
+    <section id="waitlist" class="waitlist">
+        <div class="waitlist-container">
+            <span class="section-tag">Limited Spots</span>
+            <h2>Join the Waitlist</h2>
+            <p>Be the first to know when enrollment opens. Early subscribers receive exclusive bonuses and priority access.</p>
+
+            <div class="waitlist-form">
+                <form id="waitlistForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Investment Experience</label>
+                        <select id="experience" name="experience" required>
+                            <option value="">Select your level</option>
+                            <option value="beginner">Beginner - New to investing</option>
+                            <option value="intermediate">Intermediate - Some experience</option>
+                            <option value="advanced">Advanced - Experienced investor</option>
+                            <option value="professional">Professional - Industry/Finance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Primary Interest</label>
+                        <select id="interest" name="interest" required>
+                            <option value="">What interests you most?</option>
+                            <option value="juniors">Junior Explorers</option>
+                            <option value="midstream">Mid-Stream Developers</option>
+                            <option value="majors">Major Producers</option>
+                            <option value="all">Full Spectrum Coverage</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+                    <p class="form-note">We respect your privacy. Unsubscribe at any time.</p>
+                </form>
+                <div id="successMessage" class="success-message">
+                    Thank you for joining the waitlist! We'll be in touch soon with exclusive updates.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Global Lithium Market Course. Presented by Lithium Africa.</p>
+        <p style="margin-top: 0.5rem;"><a href="https://li-africa.com" style="color: var(--soft-blue);">li-africa.com</a></p>
+    </footer>
+
+    <script>
+        // Waitlist Form Handling
+        const waitlist = JSON.parse(localStorage.getItem('lithiumWaitlist')) || [];
+
+        document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                experience: document.getElementById('experience').value,
+                interest: document.getElementById('interest').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Check for duplicate email
+            const exists = waitlist.some(entry => entry.email === formData.email);
+
+            if (!exists) {
+                waitlist.push(formData);
+                localStorage.setItem('lithiumWaitlist', JSON.stringify(waitlist));
+            }
+
+            // Show success message
+            document.getElementById('waitlistForm').style.display = 'none';
+            document.getElementById('successMessage').classList.add('show');
+
+            // Log to console for demo purposes
+            console.log('Waitlist entries:', waitlist);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Admin function to view waitlist (accessible via console)
+        window.viewWaitlist = function() {
+            const list = JSON.parse(localStorage.getItem('lithiumWaitlist')) || [];
+            console.table(list);
+            return list;
+        };
+
+        window.exportWaitlist = function() {
+            const list = JSON.parse(localStorage.getItem('lithiumWaitlist')) || [];
+            const csv = [
+                'First Name,Last Name,Email,Experience,Interest,Timestamp',
+                ...list.map(e => `${e.firstName},${e.lastName},${e.email},${e.experience},${e.interest},${e.timestamp}`)
+            ].join('\n');
+            console.log(csv);
+            return csv;
+        };
+    </script>
+</body>
+</html>
